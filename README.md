@@ -1,76 +1,124 @@
 ﻿# Discord Messenger
 
-A small Windows app I made to send messages and images to a Discord channel using a bot token.
+A lightweight Windows desktop app for sending messages and images to Discord channels using a bot token.
 
-## What it can do
+> Built with C# (.NET 10, WinForms) • Windows x64
 
-- Send a text message to a channel
-- Send images in 4 sections (up to 40 images per section)
-- Browse/Clear images per section
-- Auto-sorts picked images by file name (so `2.png` comes before `10.png`)
-- Sends sections in order (1 → 2 → 3 → 4)
-- If a section has more than 10 images, it splits them automatically (Discord limit is 10 files per message)
-- Shows status/progress and waits if Discord rate-limits (429)
-- If sending fails, already-sent sections are cleared and the rest stay so you can retry
-- Load/edit a bot message by Channel ID + Message ID
-- Saves local history
+## Overview
 
-## Token / safety
+Discord Messenger is a simple desktop tool for posting text and images to a Discord channel through the Discord Bot API.  
+It’s focused on a clean workflow: pick a channel, write a message, attach images, send.
 
-- Do **not** hardcode your token in public code.
-- The app can save the token locally using Windows DPAPI (CurrentUser) in AppData.
-- For development/public repo use, keep `BuiltInToken` empty in `Services/TokenStore.cs`.
+## Features
 
-If you accidentally leak a bot token, reset it in Discord Developer Portal.
+- **Message sending** — Send text messages to any channel your bot can access
+- **Image uploads** — 4 image sections, up to 40 images per section
+- **Smart ordering** — Files are sorted naturally (`2.png` before `10.png`)
+- **Section-based sending** — Sends sections in order: `1 → 2 → 3 → 4`
+- **Discord-safe batching** — Automatically splits uploads into chunks of 10 files per message (Discord limit)
+- **Rate limit handling** — Waits and retries when Discord returns `429`
+- **Retry-friendly flow** — If a send fails, already-sent sections are cleared and remaining sections stay queued
+- **Message editing** — Load and update an existing bot message by Channel ID + Message ID
+- **Local history** — Keeps a local record of sent/edited messages
 
-## Build (Visual Studio)
+## Tech Stack
 
-1. Open `DiscordMessenger.csproj` in Visual Studio 2022.
-2. Select **Release**.
-3. Right-click project → **Publish...**
-4. Choose profile **StandaloneWinX64**
+- **Language:** C#
+- **Framework:** .NET 10 (`net10.0-windows`)
+- **UI:** Windows Forms (WinForms)
+- **API:** Discord REST API v10
+
+## Project Structure
+
+```text
+DiscordMessenger/
+├── DiscordMessenger.csproj
+├── Program.cs
+├── MainForm.cs
+├── MainForm.Ui.cs
+├── MainForm.Helpers.cs
+├── MainForm.Actions.cs
+├── icon.ico
+├── Models/
+│   └── HistoryEntry.cs
+├── Services/
+│   ├── DiscordApiService.cs
+│   ├── HistoryStore.cs
+│   ├── NaturalFileNameComparer.cs
+│   └── TokenStore.cs
+└── Properties/
+    └── PublishProfiles/
+        └── StandaloneWinX64.pubxml
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Windows 10/11 (x64)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Visual Studio 2022 (recommended) or VS Code
+- A Discord bot token
+
+### Run locally
+
+```powershell
+dotnet run --project .\DiscordMessenger.csproj
+```
+
+## Build / Publish (Single EXE)
+
+This project is configured to publish as a **self-contained single-file EXE** for Windows x64.
+
+### Option 1: Visual Studio
+
+1. Open `DiscordMessenger.csproj`
+2. Set configuration to **Release**
+3. Right-click the project → **Publish...**
+4. Select profile **`StandaloneWinX64`**
 5. Click **Publish**
 
 Output:
 
-`bin\Publish\DiscordMessenger.exe`
+```text
+bin\Publish\DiscordMessenger.exe
+```
 
-## Build (CLI)
+### Option 2: CLI
 
 ```powershell
 dotnet publish -c Release -p:PublishProfile=StandaloneWinX64
 ```
 
-## Project structure
+## Usage
 
-```text
-DiscordMessenger/
-  DiscordMessenger.csproj
-  Program.cs
-  MainForm.cs
-  MainForm.Ui.cs
-  MainForm.Helpers.cs
-  MainForm.Actions.cs
-  icon.ico
-  Models/
-    HistoryEntry.cs
-  Services/
-    DiscordApiService.cs
-    HistoryStore.cs
-    NaturalFileNameComparer.cs
-    TokenStore.cs
-  Properties/
-    PublishProfiles/
-      StandaloneWinX64.pubxml
-```
+1. Launch the app
+2. Enter your **Bot Token** and save it
+3. Enter the target **Channel ID**
+4. Write a message (optional)
+5. Add images to one or more sections
+6. Click **Send**
+
+### Editing a message
+
+1. Enter Channel ID + Message ID
+2. Click **Load**
+3. Update the text
+4. Click **Update message**
+
+## Security Notes
+
+- **Never commit your bot token** to GitHub.
+- The app stores the token locally using Windows DPAPI (`CurrentUser`) in AppData.
+- `BuiltInToken` in `Services/TokenStore.cs` should remain empty for public builds/repos.
+- If a token is exposed, regenerate it immediately in the Discord Developer Portal.
 
 ## Notes
 
-- Built with C# / .NET 10 / WinForms
-- Uses Discord REST API v10
-- Windows only
+- This app uses the Discord bot API (not a user/self-bot flow).
+- Your bot must have permission to view/send messages (and attach files) in the target channel.
 
-## Dev
+## Author
 
-- https://github.com/0xPrince121
-
+**0xPrince121**  
+GitHub: https://github.com/0xPrince121
