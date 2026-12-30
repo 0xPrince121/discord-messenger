@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DiscordMessenger</AssemblyName>
+    <RootNamespace>DiscordMessenger</RootNamespace>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Company>Invix</Company>
+    <Product>Discord Messenger</Product>
+    <Description>Send and edit Discord messages with images.</Description>
+    <Authors>0xPrince121</Authors>
+    <RepositoryUrl>https://github.com/0xPrince121</RepositoryUrl>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
+
+
