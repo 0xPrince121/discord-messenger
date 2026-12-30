@@ -100,12 +100,13 @@ dotnet publish -c Release -p:PublishProfile=StandaloneWinX64
 
 ## Usage
 
-1. Open the app
-2. Paste your **Bot Token** and save it
-3. Enter the target **Channel ID**
-4. Write your message (optional)
-5. Add images to sections
-6. Click **Send**
+1. Set your bot token in `Services/TokenStore.cs` (`BuiltInToken`) before building (for private/local use), or use your own secure token flow.
+2. Build/publish the app.
+3. Open the app.
+4. Enter the target **Channel ID**.
+5. Write a message (optional).
+6. Add images to sections.
+7. Click **Send**.
 
 ### Edit an existing bot message
 
@@ -146,3 +147,4 @@ This project is available under the **MIT License** (add a `LICENSE` file if you
 <div align="center">
   <sub>Built for practical Discord workflows.</sub>
 </div>
+
